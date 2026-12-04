@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Questlog.Tests/Questlog.Tests.csproj" Id="53bb49cb-92c2-474f-8ad9-e9f3a1e4e066" />
+  <Project Path="Questlog/Questlog.csproj" />
+</Solution>
