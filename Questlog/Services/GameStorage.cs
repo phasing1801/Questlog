@@ -11,10 +11,17 @@ using System.Windows;
 
 namespace Questlog.Services
 {
-    internal class GameStorage()
+    public class GameStorage
     {
-        private const string FilePath = "games.json";
-        private const string TempFilePath = "games.tmp";
+        private readonly string FilePath;
+
+        private readonly string TempFilePath;
+
+        public GameStorage(string filePath)
+        {
+            FilePath = filePath;
+            TempFilePath = filePath + ".tmp";
+        }
         public static class JsonSettings
         {
             public static readonly JsonSerializerOptions Default = new()

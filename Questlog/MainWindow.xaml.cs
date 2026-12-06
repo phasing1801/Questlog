@@ -21,7 +21,7 @@ namespace Questlog
     {
         private readonly GameLibrary library = new();
         private readonly ICollectionView gamesView;
-        private readonly GameStorage gameStorage = new();
+        private readonly GameStorage gameStorage = new("games.json");
         private bool isLibraryLoaded;
         public MainWindow()
         {

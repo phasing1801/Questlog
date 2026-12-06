@@ -35,5 +35,14 @@ namespace Questlog.Tests
 
             Assert.Equal(expected, game.Hours);
         }
+        [Fact]
+        public void AddHours_SumInfinite()
+        {
+            Game game = new Game("Dota 2", "MOBA", double.MaxValue);
+            
+            game.AddHours(double.MaxValue);
+
+            Assert.Equal(double.MaxValue, game.Hours);
+        }
     }
 }
