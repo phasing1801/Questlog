@@ -11,7 +11,7 @@ using System.Windows;
 
 namespace Questlog.Services
 {
-    public class GameStorage
+    public class GameStorage : IGameStorage
     {
         private readonly string FilePath;
 

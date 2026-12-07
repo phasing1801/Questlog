@@ -19,15 +19,19 @@ namespace Questlog
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly GameLibrary library = new();
+        private readonly GameLibrary library;
         private readonly ICollectionView gamesView;
-        private readonly GameStorage gameStorage = new("games.json");
-        private bool isLibraryLoaded;
-        public MainWindow()
+        private readonly GameLibraryService libraryService;
+        public MainWindow(GameLibrary gameLibrary, GameLibraryService service)
         {
+            library = gameLibrary;
+            libraryService = service;
+
             InitializeComponent();
+
             gamesView = CollectionViewSource.GetDefaultView(library.Games);
             GamesTable.ItemsSource = gamesView;
+
 
 
             StatusFilter.ItemsSource = new object[] { "All" }
@@ -35,26 +39,20 @@ namespace Questlog
             StatusFilter.SelectedIndex = 0;
             NewStatusInput.ItemsSource = Enum.GetValues<GameStatus>();
             NewStatusInput.SelectedIndex = 0;
-            var result = gameStorage.LoadGames();
-            isLibraryLoaded = result.Success;
-            if (result.Success)
+            if (!libraryService.LoadLibrary())
             {
-                foreach (var item in result.Games)
-                {
-                    library.AddGame(item);
-                }
-            }
-            else MessageBox.Show(
+                MessageBox.Show(
                 "Loading error!",
                 "Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error
                 );
+            }
         }
 
         private void SaveLibrary()
         {
-            if (!isLibraryLoaded) 
+            if (!libraryService.SaveLibrary()) 
             {
                 MessageBox.Show(
                     "Saving error! Please try again",
@@ -63,15 +61,6 @@ namespace Questlog
                     MessageBoxImage.Error
                     );
                 return;
-            }
-            if (!gameStorage.SaveGames(library.Games))
-            {
-                MessageBox.Show(
-                    "Not saved! Something went wrong!",
-                    "Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error
-                    );
             }
         }
 
