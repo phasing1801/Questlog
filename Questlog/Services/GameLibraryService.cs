@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Questlog.Models;
 
 namespace Questlog.Services
 {
@@ -39,6 +40,11 @@ namespace Questlog.Services
             }
             return _gameStorage.SaveGames(_gameLibrary.Games);
 
+        }
+
+        public bool AddGame()
+        {
+            return _gameLibrary.AddGame();
         }
     }
 }

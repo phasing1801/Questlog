@@ -1,4 +1,5 @@
 ﻿using Questlog.Models;
+using Questlog.ViewModels;
 using Questlog.Services;
 using System.ComponentModel;
 using System.Text;
@@ -19,17 +20,16 @@ namespace Questlog
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly GameLibrary library;
         private readonly ICollectionView gamesView;
-        private readonly GameLibraryService libraryService;
-        public MainWindow(GameLibrary gameLibrary, GameLibraryService service)
+        private readonly MainWindowViewModel _viewModel;
+        public MainWindow(MainWindowViewModel viewModel)
         {
-            library = gameLibrary;
-            libraryService = service;
+            _viewModel = viewModel;
 
             InitializeComponent();
+            DataContext = _viewModel;
 
-            gamesView = CollectionViewSource.GetDefaultView(library.Games);
+            gamesView = CollectionViewSource.GetDefaultView(_viewModel.Games);
             GamesTable.ItemsSource = gamesView;
 
 
@@ -39,7 +39,7 @@ namespace Questlog
             StatusFilter.SelectedIndex = 0;
             NewStatusInput.ItemsSource = Enum.GetValues<GameStatus>();
             NewStatusInput.SelectedIndex = 0;
-            if (!libraryService.LoadLibrary())
+            if (!viewModel.LoadLibrary())
             {
                 MessageBox.Show(
                 "Loading error!",
@@ -52,7 +52,7 @@ namespace Questlog
 
         private void SaveLibrary()
         {
-            if (!libraryService.SaveLibrary()) 
+            if (!_viewModel.SaveLibrary()) 
             {
                 MessageBox.Show(
                     "Saving error! Please try again",
@@ -72,7 +72,7 @@ namespace Questlog
 
             if (double.TryParse(hoursPlayed, out double hours) && !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(genre) && hours >= 0 && double.IsFinite(hours))
             {
-                library.AddGame(new Game(title, genre, hours));
+                _viewModel.(new Game(title, genre, hours));
                 SaveLibrary();
                 TitleInput.Clear();
                 GenreInput.Clear();

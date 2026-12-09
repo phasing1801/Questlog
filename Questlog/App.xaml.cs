@@ -3,6 +3,7 @@ using System.Data;
 using System.Windows;
 using Questlog.Models;
 using Questlog.Services;
+using Questlog.ViewModels;
 
 namespace Questlog
 {
@@ -20,10 +21,9 @@ namespace Questlog
             IGameStorage storage = new GameStorage("games.json");
             GameLibrary gameLibrary = new GameLibrary();
             GameLibraryService gameLibraryService = new GameLibraryService(gameLibrary, storage);
-            MainWindow window = new MainWindow(gameLibrary, gameLibraryService);
-            window.Show();
-
-
+            MainWindowViewModel mainWindowViewModel = new MainWindowViewModel(gameLibrary, gameLibraryService);
+            MainWindow mainWindow = new MainWindow(mainWindowViewModel);
+            mainWindow.Show();
         }
     }
 
